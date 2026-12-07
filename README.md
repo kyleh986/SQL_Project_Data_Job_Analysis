@@ -5,9 +5,18 @@
 1. [Introduction](#introduction)
 2. [Background](#background)
 3. [Tools Used](#tools-used)
-4. [Analysis](#the-analysis)
+4. [The Analysis](#the-analysis)
+   - [Top-Paying Data Analyst Jobs](#1-top-paying-data-analyst-jobs)
+   - [Skills for Top-Paying Jobs](#2-skills-for-top-paying-jobs)
+   - [In-Demand Skills for Data Analysts](#3-in-demand-skills-for-data-analysts)
+   - [Skills Based on Salary](#4-skills-based-on-salary)
+   - [Most Optimal Skills to Learn](#5-most-optimal-skills-to-learn)
+   - [Highest-Paying Regions](#6-highest-paying-regions)
+   - [Remote vs Non-Remote Salaries](#7-remote-vs-non-remote-salaries)
 5. [What I Learned](#what-i-learned)
 6. [Conclusions](#conclusions)
+   - [Insights](#insights)
+   - [Closing Thoughts](#closing-thoughts)
 
 ## Introduction
 
@@ -424,11 +433,11 @@ Here's a breakdown of the avg salaries based on region for Data Analysts in 2023
 - Africa has an average salary of $93,511, compared with North America's $94,060. Despite having substantially fewer opportunities (20 compared with 568), the average salaries are remarkably similar. This suggests that African Data Analyst roles in the dataset can offer competitive salaries.
 - Within this dataset, Africa and North America demonstrate comparable average salaries for remote Data Analyst positions. However, the substantial difference in job posting volumes and the limited representation of other regions should be considered when interpreting these results.
 
-### 7. In-person vs remote salaries
+### 7. Remote vs Non-Remote Salaries
 
-This query had two parts to it. The first query aimed to look at the average in-person vs remote salaries for a data analyst, and the second query aimed to determine if the average salary for a skill changes based on if the role  isin-person or remote role.
+This query had two parts to it. The first query aimed to look at the average non-remote vs remote salaries for a data analyst, and the second query aimed to determine if the average salary for a skill changes based on if the role is remote or not.
 
-In-person vs remote salaries:
+Non-remote vs remote salaries:
 ```SQL
 WITH remote_salary AS (
     SELECT
@@ -463,7 +472,7 @@ CROSS JOIN
     non_remote_salary;
 ```
 
-In-person vs remote salaries based on skills:
+Non-remote vs remote salaries based on skills:
 ```SQL
 WITH avg_remote_salary AS (
     SELECT
