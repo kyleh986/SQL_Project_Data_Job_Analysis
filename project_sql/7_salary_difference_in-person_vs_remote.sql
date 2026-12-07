@@ -7,36 +7,39 @@ makes sense from a financial stand-point.
 
 -- In-person vs remote salaries 
 
-WITH avg_remote_salary AS (
+
+WITH remote_salary AS (
     SELECT
-        AVG(salary_year_avg) AS average_salary
-    FROM
-        job_postings_fact
-    WHERE 
+        COUNT(*) AS remote_job_count,
+        ROUND(AVG(salary_year_avg), 2) AS avg_remote_salary
+    FROM job_postings_fact
+    WHERE
         job_title_short = 'Data Analyst' AND
-        job_work_from_home = TRUE AND
-        salary_year_avg IS NOT NULL 
-    ORDER BY 
-        average_salary),
-avg_in_person_salary AS(
+        salary_year_avg IS NOT NULL AND
+        job_work_from_home = TRUE
+),
+
+non_remote_salary AS (
     SELECT
-        AVG(salary_year_avg) AS average_salary
-    FROM
-        job_postings_fact
-    WHERE 
+        COUNT(*) AS non_remote_job_count,
+        ROUND(AVG(salary_year_avg), 2) AS avg_non_remote_salary
+    FROM job_postings_fact
+    WHERE
         job_title_short = 'Data Analyst' AND
-        job_work_from_home = FALSE AND
-        salary_year_avg IS NOT NULL 
-    ORDER BY 
-        average_salary)
+        salary_year_avg IS NOT NULL AND
+        job_work_from_home = FALSE
+)
 
 SELECT
-    avg_remote_salary.average_salary AS remote_avg_salary,
-    avg_in_person_salary.average_salary AS in_person_avg_salary
+    remote_salary.remote_job_count,
+    remote_salary.avg_remote_salary,
+    non_remote_salary.non_remote_job_count,
+    non_remote_salary.avg_non_remote_salary
 FROM 
-    avg_remote_salary
+    remote_salary
 CROSS JOIN 
-    avg_in_person_salary;
+    non_remote_salary;
+
 
 -- In-person vs remote salaries based on skills
 
@@ -80,4 +83,5 @@ FROM
 INNER JOIN avg_in_person_salary
     ON avg_remote_salary.skills = avg_in_person_salary.skills
 ORDER BY
-    remote_salary_per_skill DESC;
+    remote_salary_per_skill DESC
+LIMIT 20;

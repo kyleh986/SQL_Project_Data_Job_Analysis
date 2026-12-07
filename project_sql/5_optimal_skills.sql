@@ -7,6 +7,7 @@ Question: What are the most optimal skills to learn?
     offering strategic insights for career development in data analysis.
 */
 
+
 WITH demanded_skills AS (
     SELECT
         skills_dim.skill_id,
@@ -21,8 +22,7 @@ WITH demanded_skills AS (
     WHERE
         job_title_short = 'Data Analyst' AND
         salary_year_avg IS NOT NULL AND
-        job_work_from_home = True
-        -- job_location LIKE '%South Africa%'
+        job_work_from_home = TRUE
     GROUP BY
         skills_dim.skill_id,
         skills_dim.skills
@@ -37,10 +37,10 @@ paid_skills AS (
         ON job_postings_fact.job_id = skills_to_job.job_id
     INNER JOIN skills_dim AS skills
         ON skills_to_job.skill_id = skills.skill_id
-    WHERE job_title_short = 'Data Analyst' AND
-        salary_year_avg IS NOT NULL 
-        -- AND job_location LIKE '%South Africa%' 
-        AND job_work_from_home = True
+    WHERE
+        job_title_short = 'Data Analyst' AND
+        salary_year_avg IS NOT NULL AND
+        job_work_from_home = TRUE
     GROUP BY
         skills_to_job.skill_id
 )
@@ -53,20 +53,18 @@ SELECT
     RANK() OVER (
         ORDER BY demanded_skills.demand_count DESC
     ) AS demand_rank,
-    RANK() OVER(
+    RANK() OVER (
         ORDER BY paid_skills.avg_salary_per_skill DESC
     ) AS salary_rank
-From 
-    demanded_skills
-INNER JOIN paid_skills ON
-    demanded_skills.skill_id = paid_skills.skill_id
+FROM demanded_skills
+INNER JOIN paid_skills
+    ON demanded_skills.skill_id = paid_skills.skill_id
 WHERE
-    demanded_skills.demand_count>10
+    demanded_skills.demand_count > 10
 ORDER BY
     paid_skills.avg_salary_per_skill DESC,
-    demanded_skills.demand_count DESC
-    
-;
+    demanded_skills.demand_count DESC;
+
 
 
 -- This query can be written more concisely as follows:
@@ -91,5 +89,6 @@ GROUP BY
 HAVING
     COUNT(skills_job_dim.job_id) > 10
 ORDER BY
-    demand_count DESC,
-    average_salary DESC;
+    average_salary DESC,
+    demand_count DESC
+;

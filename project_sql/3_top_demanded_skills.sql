@@ -9,7 +9,7 @@ providing insiights into the most valuable skills for job seekers.
 
 SELECT
     skills,
-    AVG(salary_year_avg) AS avg_salary,
+    ROUND(AVG(salary_year_avg),2) AS avg_salary,
     COUNT(skills_job_dim.job_id) AS demand_count
 FROM job_postings_fact
 INNER JOIN skills_job_dim 
@@ -18,10 +18,11 @@ INNER JOIN skills_dim
     ON skills_job_dim.skill_id = skills_dim.skill_id
 WHERE
     job_title_short = 'Data Analyst' AND
-    -- job_work_from_home = True
-    -- job_location LIKE '%South Africa%'
+    job_work_from_home = True AND 
+    salary_year_avg IS NOT NULL
 GROUP BY
     skills
 ORDER BY
-    demand_count DESC;
+    demand_count DESC
+LIMIT 20;
 
